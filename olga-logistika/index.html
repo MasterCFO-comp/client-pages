@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Коммерческое предложение: сервис для отдела логистики</title>
+<style>
+:root{--ink:#1f2a30;--mut:#55636b;--line:#c9d3d6;--acc:#1f6b4a;--soft:#f1f6f3;--red:#b3372a;--amb:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:#e6eaeb;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+.sheet{max-width:920px;margin:28px auto;background:#fff;padding:52px 60px;box-shadow:0 1px 6px rgba(0,0,0,.14)}
+header{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid var(--acc);padding-bottom:12px;font-size:13px;color:var(--mut)}
+header b{color:var(--ink);font-size:15px}
+.brand{font-weight:700;font-size:21px;color:var(--acc);text-align:right;white-space:nowrap;line-height:1.2}.brand span{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.meta{display:flex;justify-content:space-between;gap:20px;margin:16px 0 30px;font-size:14.5px}
+h1{font-size:27px;line-height:1.25;margin:0 0 4px}.sub{font-size:17px;color:var(--mut);margin:0 0 20px}
+h2{font-size:19px;color:var(--acc);margin:34px 0 10px;break-after:avoid}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin-bottom:4px}
+a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}.num{text-align:right;white-space:nowrap}.mk td:nth-child(2){white-space:nowrap}
+tr{break-inside:avoid}
+.sum td{text-align:center;width:25%;font-size:13.5px;color:var(--mut)}.sum b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.ours td{background:var(--soft);font-weight:600}
+.note{font-size:13.5px;color:var(--mut)}
+.win{border:1px solid #9fb0b5;margin:10px 0}
+.wbar{background:#edf1f2;border-bottom:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
+.wb{padding:14px}
+.seg{display:flex;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;cursor:pointer;background:#fff;border:1px solid var(--line);margin:0 -1px -1px 0;padding:8px 14px;color:var(--ink)}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#tabs{margin-bottom:16px}
+.pane{display:none}.pane.on{display:block}.pane h3{font-size:16px;margin:0 0 8px}
+#mode{margin-bottom:12px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:10px}
+.k>div{padding:8px 12px;border-right:1px solid var(--line)}.k>div:last-child{border:0}
+.k small,.k span{display:block;font-size:12.5px;color:var(--mut)}.k b{font-size:18px;white-space:nowrap}
+.r{color:var(--red)!important}.a{color:var(--amb)!important}
+.win table{font-size:14px}.win td{padding:7px 9px}.win td small{display:block;font-size:12px}
+.st{font-weight:600;white-space:nowrap}.st.ok{color:var(--acc)}.st.wt,.st.er{color:var(--red)}.st.no{color:var(--mut);font-weight:400}
+.btn{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--acc);border:1px solid var(--acc);padding:4px 10px;border-radius:3px}
+.msg{background:var(--soft);border-left:3px solid var(--acc);padding:10px 14px;font-size:15px}
+.ord{font:inherit;display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.ord.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.oh{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px;font-size:14.5px}.oh em{font-style:normal;margin-left:auto;color:var(--mut)}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stg i{font-style:normal;font-size:12.5px;color:var(--mut);border-top:4px solid #dde4e6;padding-top:4px}
+.stg i.d{border-color:var(--acc);color:var(--ink)}.stg i.l{border-color:var(--red);color:var(--ink)}
+input{font:inherit;width:92px;padding:4px 8px;border:1px solid #8fa1a7;border-radius:3px;text-align:right}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sign{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-top:34px;break-inside:avoid}
+.pdf{display:none}
+@media(max-width:700px){
+body{background:#fff}.sheet{margin:0;padding:22px 16px;box-shadow:none}
+header,.meta{flex-direction:column;gap:10px}.brand{text-align:left;order:-1}
+h1{font-size:23px}.k{grid-template-columns:1fr 1fr}.k>div:nth-child(2){border-right:0}.k>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.sum tr{display:grid;grid-template-columns:1fr 1fr}.sum td{width:auto}.sum b{font-size:18px}
+.wb{padding:10px}.seg button{flex:1 1 100%}.oh em{margin-left:0;width:100%}.stg i{font-size:10px}
+table{font-size:14px}th,td{padding:7px 8px}.scr{overflow-x:auto}#need{min-width:560px}#plan th,#plan td{padding:6px 5px;font-size:13px}#plan .st{white-space:normal}#plan th:nth-child(2),#plan td:nth-child(2),#plan th:nth-child(3),#plan td:nth-child(3){display:none}
+.mk,.mk tbody,.mk tr,.mk td{display:block}.mk tr:first-child{display:none}.mk tr{border:1px solid var(--line);margin-bottom:8px;padding:8px 10px}.mk td{border:0;padding:1px 0;background:none!important}.mk td:first-child{font-weight:600}.mk .ours{background:var(--soft)}
+}
+@page{size:A4;margin:11mm 15mm}
+@media print{
+body{background:#fff;font-size:10.3pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}
+header{font-size:8.6pt}.meta,table,.oh{font-size:9.6pt}.win table{font-size:9pt}.msg{font-size:9.6pt}h1{font-size:16pt}.sub{font-size:11.5pt}h2{font-size:12pt;margin-top:18px}
+#tabs,#mode,.web{display:none}.pdf{display:block}.pane{display:block;margin-bottom:14px;break-inside:avoid}.win{border:0}.wbar{border:1px solid var(--line)}.wb{padding:10px 0}
+h2{margin-top:14px;margin-bottom:6px}.sign{margin-top:12px}.win{margin:0}.pdf{margin-bottom:2px}.msg{line-height:1.35}.stg i{padding-top:1px}.k small,.k span{line-height:1.3}.np{break-before:page;margin-top:0}th,td,.win td{padding:4px 7px}.ord{padding:6px 10px;margin-bottom:5px}.oh{margin-bottom:4px}.k>div{padding:5px 10px}.msg{padding:7px 12px}.pane{margin-bottom:10px}.pane h3{font-size:11pt;margin-bottom:5px}.wb{padding:6px 0}.wbar{display:none}table{break-inside:avoid}input{border:0;width:auto;max-width:70px;padding:0}.btn{border:0;padding:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body><main class="sheet">
+<header>
+ <div><b>ИП Бурцева Софья Дмитриевна</b><br>Онлайн-школа «Финансовый директор Мастер CFO»<br>ИНН 560705976971 · ОГРНИП 322631200070726<br>Лицензия на образовательную деятельность № Л035-01213-63/00977748 от 18.12.2023</div>
+ <div class="brand">Мастер CFO<span>fin-academy.pro</span></div>
+</header>
+<div class="meta"><div>№ КП-2512-01 от 25.12.2026</div><div>Руководителю компании</div></div>
+
+<h1>Коммерческое предложение</h1>
+<p class="sub">Обучение сотрудника с созданием сервиса для отдела логистики</p>
+
+<table class="sum"><tr>
+ <td><b>99 000 ₽</b>стоимость, включая НДС</td>
+ <td><b>25.01.2027</b>начало обучения</td>
+ <td><b>24.04.2027</b>защита готового проекта</td>
+ <td><b>Весь отдел</b>может им пользоваться</td>
+</tr></table>
+
+<p>Ольга попросила подготовить предложение по задаче отдела логистики: видеть, какой товар заказать, сколько и к какому числу.</p>
+<p>Предлагаем обучить Ольгу на программе «Нейросети: профи-уровень. Вайб-кодинг». Во время учёбы она вместе с куратором сделает такой сервис для вашей компании. После обучения Ольга сможет сама его дорабатывать и создавать сервисы для других отделов.</p>
+
+<h2>1. Что изменится в работе отдела</h2>
+<table>
+ <tr><th style="width:44%">Сейчас</th><th>В сервисе</th></tr>
+ <tr><td>Потребности опта, розницы и маркетплейсов долго собирают и согласовывают</td><td>Все направления вносят их в одну таблицу. Видно, кто ещё не подал заявку и где цифры расходятся с планом</td></tr>
+ <tr><td>Заказ считают по прошлым продажам</td><td>В расчёте есть рост из плана продаж</td></tr>
+ <tr><td>Поставщики срывают сроки, в сезон ходового товара нет на складе</td><td>К сроку поставки добавлен запас на задержку, для каждого товара указана крайняя дата заказа</td></tr>
+ <tr><td>Товар лежит дольше срока годности</td><td>Сервис отмечает товар, который не успеет продаться</td></tr>
+ <tr><td>Неизвестно, на какой стадии размещённый заказ</td><td>У каждого заказа указаны этап и дата прихода</td></tr>
+</table>
+
+<h2>2. Что Ольга сможет сделать после обучения</h2>
+<p>Ольга знает ваш учёт, поэтому на постановку задачи уйдёт меньше времени, чем с внешним подрядчиком. Примеры следующих задач:</p>
+<ul>
+ <li>календарь оплат поставщикам с неделями, на которые не хватает денег;</li>
+ <li>ежедневное сравнение плана и факта продаж по направлениям;</li>
+ <li>прибыль по каждому товару на маркетплейсах после комиссий и доставки;</li>
+ <li>новые отчёты и склады в сервисе логистики.</li>
+</ul>
+
+<h2 class="np">3. Пример сервиса</h2>
+<p class="web">Пример можно нажимать. Товары и цифры условные.</p><p class="pdf">Товары и цифры в примере условные.</p>
+<div class="win">
+ <div class="wbar"><span>Закупки, 1 февраля</span><span>Остатки обновлены в 08:00</span></div>
+ <div class="wb">
+  <div class="seg" id="tabs"><button class="on" data-v="0">Что заказать</button><button data-v="1">Потребности направлений</button><button data-v="2">Заказы в пути</button></div>
+  <div class="pane on" id="t0"><h3>Что заказать на 3 месяца</h3>
+   <div class="seg" id="mode"><button class="on" data-v="0">По прошлым продажам</button><button data-v="1">По плану продаж, с запасом на задержки</button></div>
+   <div class="k" id="kpi"></div><div class="scr"><table id="plan"></table></div><div class="msg" id="msg0"></div></div>
+  <div class="pane" id="t1"><h3>Потребности направлений на 3 месяца, шт.</h3><div class="scr"><table id="need"></table></div><div class="msg" id="msg1"></div></div>
+  <div class="pane" id="t2"><h3>Заказы в пути</h3><div id="ords"></div><div class="msg" id="msg2"></div></div>
+ </div>
+</div>
+
+<h2>4. Сколько стоит такой сервис на рынке</h2>
+<table class="mk">
+ <tr><th>Вариант</th><th>Стоимость</th><th>Срок</th><th>Что входит</th></tr>
+ <tr><td>Заказать базовый сервис у подрядчика</td><td><a href="https://devrum.ru/razrabotka-sistemy-postavok/" target="_blank" rel="noopener">от 600 000 ₽</a></td><td>2–3 месяца</td><td>Заявки, склад, простая сводка</td></tr>
+ <tr><td>Заказать систему с прогнозом закупок</td><td><a href="https://devrum.ru/razrabotka-sistemy-postavok/" target="_blank" rel="noopener">от 1 500 000 ₽</a></td><td>4–6 месяцев</td><td>То же, плюс связь с 1С, прогноз и мобильное приложение</td></tr>
+ <tr><td>Купить готовую программу автозаказа</td><td><a href="https://fnow.ru/price" target="_blank" rel="noopener">от 1 800 000 ₽</a></td><td>Зависит от внедрения</td><td>Коробочная версия: прогноз спроса и расчёт заказов по правилам программы</td></tr>
+ <tr class="ours"><td>Обучить Ольгу</td><td>99 000 ₽</td><td>3 месяца</td><td>Сервис под ваш порядок работы и сотрудник, который умеет его дорабатывать</td></tr>
+</table>
+<p>Столько же стоят примерно 20 часов работы программиста: в московских студиях час специалиста среднего уровня стоит <a href="https://www.it-stat.ru/it-autsorsing/" target="_blank" rel="noopener">примерно 4 800 ₽</a> (второй квартал 2026 года).</p>
+<p class="note">Цены взяты с сайтов компаний в декабре 2026 года. Точную стоимость подрядчики называют после изучения задачи.</p>
+
+<h2>5. Сколько времени сейчас уходит на сбор потребностей</h2>
+<p class="web">Подставьте свои цифры.</p>
+<table>
+ <tr><td><label for="c1">Сколько сотрудников этим занимаются</label></td><td class="num"><input type="number" id="c1" min="1" max="99" value="3"></td></tr>
+ <tr><td><label for="c2">Часов в неделю у каждого</label></td><td class="num"><input type="number" id="c2" min="1" max="40" value="4"></td></tr>
+ <tr><td><label for="c3">Стоимость часа сотрудника, ₽</label></td><td class="num"><input type="number" id="c3" min="100" max="9999" step="50" value="700"></td></tr>
+ <tr class="ours"><td>Расходы на ручной сбор в месяц</td><td class="num" id="r1"></td></tr>
+</table>
+<p id="r2"></p>
+<p class="note">Цифры в таблице даны для примера. Потери от нехватки товара в сезон и списаний по сроку годности сюда не входят.</p>
+
+<h2>6. Данные и надёжность</h2>
+<table>
+ <tr><th style="width:34%">Вопрос</th><th>Ответ</th></tr>
+ <tr><td>На каких данных Ольга учится</td><td>На таблице с такими же колонками, как у вас, и условными цифрами. По ней куратор проверяет проект</td></tr>
+ <tr><td>Попадут ли данные компании в нейросеть</td><td>Для разработки нейросети достаточно условного примера, рабочие данные Ольга в неё не загружает. Заказы сервис считает по формулам, которые задаст ваша компания</td></tr>
+ <tr><td>Где будут настоящие данные</td><td>Исходные Google Таблицы останутся там, где они сейчас. Сервис и его база будут на сервере в России. Рабочие таблицы Ольга подключит сама после проверки</td></tr>
+ <tr><td>Кто получит доступ</td><td>Сотрудники, которых назначите вы. Направление видит свои заявки, логист работает с заказами, руководитель видит всё</td></tr>
+ <tr><td>Как проверяется защита</td><td>В программе есть урок по безопасности. До запуска Ольга проверит вход, права доступа и возможные утечки, учтёт 152-ФЗ</td></tr>
+ <tr><td>Что будет при сбое или уходе Ольги</td><td>Сервер и доступы нужно оформить на компанию и настроить резервное копирование. Ольга составит инструкцию, по которой сервис сможет вести другой специалист</td></tr>
+</table>
+
+<h2>7. Этапы</h2>
+<table>
+ <tr><th style="width:30%">Срок</th><th>Результат</th></tr>
+ <tr><td>25 января – 28 февраля</td><td>Ольга осваивает инструменты и собирает сводку по остаткам на условных данных</td></tr>
+ <tr><td>1–28 марта</td><td>Настраивает сервер и автоматическую загрузку данных</td></tr>
+ <tr><td>29 марта – 24 апреля</td><td>Делает сервис для логистики, начиная с плана закупок: описание, прототип, разработка, проверка безопасности, запуск. 24 апреля защищает проект</td></tr>
+ <tr><td>До 18 июня</td><td>Дорабатывает сервис по замечаниям сотрудников, кураторы отвечают на вопросы</td></tr>
+</table>
+<p class="note">Сроки указаны по расписанию потока. Дата запуска зависит от того, выполняет ли Ольга задания по графику.</p>
+
+<h2>8. Стоимость и условия</h2>
+<table>
+ <tr><th>Наименование</th><th class="num">Сумма, ₽</th></tr>
+ <tr><td>Программа «Нейросети: профи-уровень. Вайб-кодинг», тариф «Профи», 1 слушатель</td><td class="num">99 000,00</td></tr>
+ <tr><td>В том числе НДС 5%</td><td class="num">4 714,29</td></tr>
+</table>
+<p><b>Входит в стоимость:</b> 7 модулей с видеоуроками и заданиями, 9 онлайн-встреч, чат с кураторами, разборы проекта, доступ к материалам на 2 года, сертификат.</p>
+<ul>
+ <li>Оплата по счёту от компании. Договор, счёт и акт можно получить через Диадок.</li>
+ <li>Полную стоимость можно вернуть в течение 14 дней со старта потока.</li>
+</ul>
+
+<h2>9. Работы наших выпускников</h2>
+<ul>
+ <li><a href="https://cases.fin-academy.pro/?pick=1-ea9d519f" target="_blank" rel="noopener">Ювелирная компания</a>: сотрудник вводит артикул и видит, в каком магазине есть товар. Для производства сделан отдельный сервис, где у каждой роли свой экран.</li>
+ <li><a href="https://cases.fin-academy.pro/?pick=2-94284ccd" target="_blank" rel="noopener">Сводка из 1С и Google Таблиц</a>: показатели обновляются каждые полчаса, их можно смотреть с телефона.</li>
+</ul>
+
+<h2>10. Как начать</h2>
+<p>Пришлите реквизиты компании, мы подготовим договор и счёт. После оплаты Ольга получит доступ к обучению.</p>
+<p>Контакт: Александра, менеджер школы «Мастер CFO», Telegram <a href="https://t.me/sofaburtceva2" target="_blank" rel="noopener">@sofaburtceva2</a>. Программа и тарифы: <a href="https://vibe.fin-academy.pro" target="_blank" rel="noopener">vibe.fin-academy.pro</a></p>
+<div class="sign"><div>Индивидуальный предприниматель<br>Бурцева Софья Дмитриевна</div><div>_______________________</div></div>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},D=864e5,T=new Date(2027,1,1),
+M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+f=function(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')},
+dt=function(n){var d=new Date(T);d.setDate(d.getDate()+n);return d.getDate()+'\u00a0'+M[d.getMonth()]};
+// past — продажи в месяц; dir — план на 3 месяца: опт, розница, маркетплейсы
+var S=[
+{n:'Крем для рук, 75 мл',s:1600,t:500,past:900,dir:[1500,750,1125],lead:35,res:10,p:120},
+{n:'Гель для душа, 250 мл',s:500,t:800,past:700,dir:[1000,620,900],lead:25,res:10,p:140},
+{n:'Шампунь, 300 мл',s:900,t:0,past:600,dir:[900,400,680],lead:20,res:5,p:180},
+{n:'Бальзам для губ',s:2400,t:600,past:1000,dir:[1400,700,900],lead:30,res:7,p:60},
+{n:'Маска для лица, 50 мл',s:3600,t:0,past:200,dir:[200,250,150],lead:30,res:7,p:90,exp:241}];
+var mode=0,extra=0,conf=0,cur=1;
+function need(x,m){return m?x.dir[0]+x.dir[1]+x.dir[2]+(x===S[1]?extra:0):x.past*3}
+function calc(x,m){var nd=need(x,m),day=nd/90,q=Math.max(0,nd-x.s-x.t),by=Math.floor((x.s+x.t)/day)-x.lead-(m?x.res:0);
+ return{q:q,by:by,left:x.exp?x.s-Math.round(x.exp*day/100)*100:0}}
+function seg(id,cb){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ this.querySelectorAll('button').forEach(function(z){z.classList.toggle('on',z===b)});cb(+b.dataset.v)})}
+function r0(){
+ var R=S.map(function(x){return calc(x,mode)}),o=R.filter(function(r){return r.q>0}),sum=0,min=1e9,h;
+ S.forEach(function(x,i){sum+=R[i].q*x.p;if(R[i].q>0)min=Math.min(min,R[i].by)});
+ $('#kpi').innerHTML='<div><small>Нужно заказать</small><b>'+o.length+' товара</b><span>из пяти</span></div>'+
+ '<div><small>Ближайший срок</small><b class="'+(mode?'r':'')+'">до '+dt(min)+'</b><span>'+'осталось дней: '+min+'</span></div>'+
+ '<div><small>Сумма закупки</small><b>'+f(sum)+' ₽</b><span>по ценам поставщиков</span></div>'+
+ '<div><small>Не успеет продаться</small><b class="a">'+f(R[4].left)+' шт.</b><span>маска для лица</span></div>';
+ h='<tr><th>Товар</th><th>На складе</th><th>Едет</th><th>Заказать</th><th>Не позже</th><th class="l">Что делать</th></tr>';
+ S.forEach(function(x,i){var r=R[i],st=x.exp?['er','Не заказывать']:!r.q?['no','Хватает']:r.by<=14?['wt','Срочно']:['ok','Запланировать'];
+ h+='<tr'+(st[0]=='wt'?' class="cur"':x.exp?' class="bad"':'')+'><td>'+x.n+'</td><td>'+f(x.s)+'</td><td>'+(x.t?f(x.t):'—')+'</td><td><b>'+(r.q?f(r.q):'—')+'</b></td><td>'+(r.q?dt(r.by):'—')+'</td><td class="l"><span class="st '+st[0]+'">'+st[1]+'</span></td></tr>'});
+ $('#plan').innerHTML=h;
+ var a=calc(S[0],0),b=calc(S[0],1);
+ $('#msg0').innerHTML=mode?'<b>Крем для рук: заказать '+f(b.q)+' шт. до '+dt(b.by)+'.</b> По прошлым продажам выходило '+f(a.q)+' шт. до '+dt(a.by)+'. Разница появилась из-за роста в плане и запаса на задержку поставщика. Маску для лица заказывать не нужно: '+f(calc(S[4],1).left)+' шт. не успеют продаться до конца срока годности, '+dt(S[4].exp)+'.'
+ :'<b>Срочных заказов нет.</b> Этот расчёт не учитывает рост продаж и задержки поставщиков. Нажмите «По плану продаж», чтобы сравнить.'}
+function r1(){
+ var h='<tr><th>Товар</th><th>Опт</th><th>Розница</th><th>Маркетплейсы</th><th>Итого</th><th class="l">Согласование</th></tr>';
+ S.forEach(function(x,i){var c='<span class="st ok">Согласовано</span>',a=x.dir.map(f);
+ if(i==1&&!extra){a[2]+='<small class="a">просят ещё 300</small>';c='<button class="btn sm" data-a="x">Добавить 300 шт.</button>'}
+ if(i==1&&extra)a[2]=f(x.dir[2]+extra);
+ if(i==2&&!conf){a[1]+='<small class="a">нет заявки, взято из плана</small>';c='<button class="btn sm" data-a="c">Напомнить рознице</button>'}
+ if(i==2&&conf==1){a[1]+='<small>взято из плана</small>';c='<span class="st wt">Напоминание отправлено</span>'}
+ h+='<tr'+(/btn/.test(c)?' class="cur"':'')+'><td>'+x.n+'</td><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><b>'+f(need(x,1))+'</b></td><td class="l">'+c+'</td></tr>'});
+ $('#need').innerHTML=h;
+ var g=calc(S[1],1);
+ $('#msg1').innerHTML=extra?'<b>Маркетплейсам добавлено 300 шт. геля.</b> План закупки пересчитан: заказать '+f(g.q)+' шт. до '+dt(g.by)+'.'
+ :'<b>Нужно решить два вопроса.</b> Розница не подала заявку на шампунь. Маркетплейсы просят на 300 шт. геля больше, чем в плане.'}
+var O=[{n:'Крем для рук',q:500,st:3,d:8,late:0,i:0},{n:'Гель для душа',q:800,st:1,d:16,late:12,i:1},{n:'Бальзам для губ',q:600,st:2,d:13,late:0,i:3}],ST=['Размещён','Производство','Отгружен','В пути','На складе'];
+function r2(){
+ $('#ords').innerHTML=O.map(function(o,i){return'<button class="ord'+(i==cur?' on':'')+'" data-i="'+i+'"><span class="oh"><b>'+o.n+', '+o.q+' шт.</b><span class="st '+(o.late?'er':'ok')+'">'+(o.late?'Опаздывает на '+o.late+' дней':'По графику')+'</span><em>придёт '+dt(o.d)+'</em></span><span class="stg">'+ST.map(function(s,k){return'<i class="'+(k<=o.st?(o.late?'l':'d'):'')+'">'+s+'</i>'}).join('')+'</span></button>'}).join('');
+ var o=O[cur],x=S[o.i],e=Math.floor(x.s/(need(x,1)/90)),g=e-o.d;
+ $('#msg2').innerHTML='<b>'+o.n+': на складе хватит до '+dt(e)+', поставка придёт '+dt(o.d)+'.</b> '+(g<0?'Товар закончится раньше. Стоит попросить поставщика отгрузить часть заказа сейчас.':g<4?'Запас '+g+(g==1?' день':' дня')+', стоит связаться с поставщиком.':'Запаса достаточно.')}
+$('#need').addEventListener('click',function(e){var a=e.target.dataset.a;if(a=='x')extra=300;if(a=='c')conf=1;if(a){r0();r1();r2()}});
+$('#ords').addEventListener('click',function(e){var b=e.target.closest('.ord');if(b){cur=+b.dataset.i;r2()}});
+seg('#mode',function(v){mode=v;r0()});
+seg('#tabs',function(v){document.querySelectorAll('.pane').forEach(function(p,i){p.classList.toggle('on',i==v)})});
+function cc(){var v=function(i){return Math.max(0,+$(i).value||0)},h=Math.round(v('#c1')*v('#c2')*52/12),m=h*v('#c3'),e=m/2;
+ $('#r1').textContent=f(m)+' ₽ ('+f(h)+' ч)';
+ $('#r2').textContent=e>0?'Если сервис сократит это время вдвое, обучение окупится примерно за '+Math.ceil(99000/e)+' мес. работы сервиса.':''}
+var pm;window.addEventListener('beforeprint',function(){pm=mode;mode=1;r0()});window.addEventListener('afterprint',function(){mode=pm;r0()});
+if(location.hash=='#print'){mode=1}
+['#c1','#c2','#c3'].forEach(function(s){$(s).addEventListener('input',cc)});
+r0();r1();r2();cc();
+})();
+</script>
+</body>
+</html>
