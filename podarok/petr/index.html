@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пётр, тебе подарок от Павла</title>
+<meta name="description" content="С наступающим Новым годом! Открывай.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пётр, тебе подарок от Павла">
+<meta property="og:description" content="С наступающим Новым годом! Открывай.">
+<meta property="og:image" content="https://mastercfo-comp.github.io/client-pages/podarok/a/og-petr.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../a/favicon.png">
+<link rel="preload" as="image" href="../a/obj-gift.webp">
+<style>
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(../a/onest-cyrillic-8faa2f.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(../a/onest-latin-5ac482.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193,U+2212}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(../a/jetbrains-mono-cyrillic-f0071a.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(../a/jetbrains-mono-latin-533c11.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#FBF8EE;--ink:#0D0D0D;--ink-2:#3B3A30;--ink-3:#6A6858;--honey:#F2CB4C;--soft:#FFE9A8;--dark:#141413;--on:#F4F2EA;--on2:#C9C7BB;--sh:0 24px 50px rgba(60,45,0,.10);--gut:clamp(16px,4vw,48px);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Onest,system-ui,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px)} h3{font-size:21px;line-height:1.2;font-weight:700}
+p{text-wrap:pretty}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--gut)}
+.tag{display:inline-block;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--sh);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border:0;border-radius:99px;font:700 18px/1.2 Onest,sans-serif;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(#34332f,#0d0d0d 60%);box-shadow:0 14px 30px rgba(242,203,76,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.98)}
+.btn.gold{color:var(--ink);background:linear-gradient(#FFE9A8,#F2CB4C 60%)}
+:focus-visible{outline:3px solid #b98a00;outline-offset:3px}
+
+/* первый экран: коробка */
+#gift{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(10px,2.2vh,22px);padding:24px var(--gut);position:relative;overflow:hidden;background:radial-gradient(60vmin 60vmin at 50% 58%,rgba(242,203,76,.45),transparent 70%),var(--bg)}
+#gift h1{font-size:clamp(38px,min(7vw,9vh),80px)}
+#gift .sub{font-size:clamp(17px,2.4vh,21px);color:var(--ink-2)}
+#gift .tag,#gift h1,#gift .sub,#gift .btn{position:relative;z-index:2}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.box{position:relative;z-index:2;background:none;border:0;padding:0;cursor:pointer;height:min(38vh,340px);aspect-ratio:326/381;animation:sway 3.4s ease-in-out infinite;transform-origin:50% 95%}
+.box img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.box .lid{clip-path:inset(0 0 63.5% 0);transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .5s .4s}
+.box .base{clip-path:inset(36% 0 0 0)}
+.box i{position:absolute;left:50%;top:36%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(#fff,#ffeeb0 45%,rgba(255,233,168,0) 70%);z-index:3}
+@keyframes sway{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-3deg)}74%{transform:rotate(3deg)}80%{transform:rotate(-2deg)}86%{transform:rotate(1.5deg)}}
+.opening .box{animation:none} .opening .lid{transform:translate(38%,-95%) rotate(38deg);opacity:0}
+.opening .box i{transition:transform 1.1s .15s cubic-bezier(.5,0,.9,.4);transform:translate(-50%,-50%) scale(26)}
+.night #gift{background:radial-gradient(62vmin 62vmin at 50% 58%,rgba(242,203,76,.38),transparent 70%),var(--dark);color:var(--on)}
+.night #gift .sub{color:var(--on2)}
+@media (max-height:500px){.box{height:40vh}#gift{gap:8px;padding:12px}#gift .tag{display:none}#gift .btn{min-height:46px}}
+
+/* после открытия */
+#in{display:none} .open #gift{display:none} .open #in{display:block;animation:fade .7s both}
+@keyframes fade{from{opacity:0}}
+.top{padding:22px 0;display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px} .top img{width:44px;height:44px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(20px,5vh,64px) 0 clamp(48px,8vh,90px)}
+.hero h1{font-size:clamp(36px,5vw,64px);margin:22px 0 20px}
+.hero p{font-size:19px;color:var(--ink-2);max-width:34em}
+.hero .btn{margin-top:28px}
+.ticket{position:relative;background:linear-gradient(150deg,#2b2a26,#141413 55%);color:var(--on);border-radius:32px;padding:30px;box-shadow:0 40px 80px rgba(60,45,0,.28);animation:rise .9s .15s cubic-bezier(.2,.9,.3,1.1) both;overflow:hidden}
+.ticket:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;background:radial-gradient(rgba(242,203,76,.5),transparent 68%)}
+.ticket>*{position:relative;z-index:1}
+@keyframes rise{from{transform:translateY(80px) rotate(-5deg);opacity:0}}
+.ticket .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket .row img{width:52px}
+.mono{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--on2)}
+.ticket .term{font-size:clamp(46px,5.6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--honey);margin:44px 0 10px}
+.ticket .what{font-size:19px;font-weight:600}
+.ticket hr{border:0;border-top:2px dashed rgba(255,255,255,.2);margin:26px 0 20px}
+.ticket .who b{display:block;font-size:20px;margin-top:4px}
+section{padding:clamp(44px,6vw,76px) 0}
+.lead{font-size:19px;color:var(--ink-2);max-width:38em;margin-top:16px}
+
+.team{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{min-width:0;position:relative;border-radius:32px;background:linear-gradient(#fff,#FFE9A8);box-shadow:var(--sh);margin-top:60px;padding:0 12px 12px}
+.ppl{display:flex;justify-content:center;align-items:flex-end;margin-top:-60px;aspect-ratio:1.6;overflow:hidden;border-radius:0 0 24px 24px}
+.ppl img{width:46%;height:auto;align-self:flex-start;flex:none;margin:0 -6.3%}
+.ppl img:nth-child(2){z-index:1}
+.cap{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-54px}
+.cap div{background:rgba(255,255,255,.88);border-radius:16px;padding:12px 8px;text-align:center;font-size:13px;line-height:1.35;color:var(--ink-3)}
+.cap b{display:block;color:var(--ink);font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:linear-gradient(160deg,#fff,rgba(255,255,255,.55));border:1px solid #fff;border-radius:28px;padding:24px 24px 28px;box-shadow:var(--sh)}
+.card.h{background:linear-gradient(160deg,#FFF3CC,#F2CB4C)}
+.card img{height:104px;width:auto;display:block;margin-bottom:20px}
+.card p{color:var(--ink-2);margin-top:8px;font-size:16px}
+
+.dark{background:var(--dark);color:var(--on)}
+.dark .lead{color:var(--on2)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:34px;align-items:stretch}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font:600 18px/1.3 Onest,sans-serif;color:var(--on);background:#22211e;border:1.5px solid #3a3832;border-radius:20px;padding:19px 22px;cursor:pointer;transition:.2s}
+.opts button:hover{border-color:var(--honey)}
+.opts button[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--ink)}
+.ans{background:var(--bg);color:var(--ink);border-radius:28px;padding:32px;display:flex;flex-direction:column;justify-content:center;min-height:250px}
+.ans .mono{color:var(--ink-3)} .ans h3{font-size:28px;margin:12px 0} .ans p{color:var(--ink-2)}
+
+.start{text-align:center}
+.start .lead{margin:16px auto 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0;text-align:left;padding:0;list-style:none}
+.steps li{background:#fff;border-radius:28px;padding:26px;box-shadow:var(--sh)}
+.steps b{display:block;font-size:44px;line-height:1;font-weight:800;color:#d9a800;margin-bottom:14px}
+.steps p{color:var(--ink-2);margin-top:8px;font-size:16px}
+.note{margin-top:18px;color:var(--ink-3);font-size:15px}
+footer{padding:26px 0 40px;color:var(--ink-3);font-size:15px;text-align:center} footer a{color:var(--ink)}
+canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s} .rv.on{opacity:1;transform:none}
+@media (max-width:900px){.hero,.team,.pick{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:560px){body{font-size:16px}.grid{gap:12px}.grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:76px 1fr;gap:0 16px;padding:20px}.card img{width:76px;height:76px;object-fit:contain;margin:0;grid-row:1/3}.card h3{font-size:19px;align-self:end}.btn{width:100%;padding:0 18px}#gift .btn{width:auto}.ticket{padding:24px}.ans{padding:24px;min-height:240px}.cap b{font-size:13px}.cap div{font-size:11.5px;padding:10px 4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+<noscript><style>#gift{display:none}#in{display:block}.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body class="">
+
+<div id="gift">
+  <canvas id="snow"></canvas>
+  <span class="tag">С наступающим!</span>
+  <h1>Пётр, это тебе</h1>
+  <p class="sub">Подарок от Павла</p>
+  <button class="box" id="box" aria-label="Открыть подарок"><img class="base" src="../a/obj-gift.webp" alt=""><img class="lid" src="../a/obj-gift.webp" alt=""><i></i></button>
+  <button class="btn " id="open">Открыть подарок</button>
+</div>
+
+<main id="in">
+  <div class="wrap">
+    <div class="top"><img src="../a/brand-mark.webp" alt="">НейроМастер</div>
+    <div class="hero">
+      <div>
+        <span class="tag">Подарок от Павла</span>
+        <h1>Пётр, с&nbsp;Новым&nbsp;годом!</h1>
+        <p>Пусть в новом году рутины будет меньше, а времени на себя и близких больше. Дарю тебе три месяца в клубе, где учат отдавать часть работы нейросетям.<br><b>Павел</b></p>
+        <a class="btn" href="#start">Забрать подарок</a>
+      </div>
+      <div class="ticket">
+        <div class="row"><span class="mono">Клуб «НейроМастер»</span><img src="../a/brand-mark.webp" alt=""></div>
+        <div class="term">3 месяца</div>
+        <div class="what">в клубе готовых ИИ-решений</div>
+        <hr>
+        <div class="row who"><div><span class="mono">Кому</span><b>Петру</b></div><div><span class="mono">Дарит</span><b>Павел</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:#fff"><div class="wrap team">
+    <div class="rv">
+      <h2>Что это за клуб</h2>
+      <p class="lead">Натали, Алексей и Софья каждый день работают с нейросетями в своём бизнесе. То, что у них сработало, они приносят в клуб: уроки, файлы и готовые промты.</p>
+      <p class="lead">Вы берёте их и повторяете на своих задачах. У каждого материала написано, сколько времени на него уйдёт.</p>
+    </div>
+    <div class="photo rv">
+      <div class="ppl"><img src="../a/team-natali.webp" alt="Натали Васильева"><img src="../a/team-alexey.webp" alt="Алексей Васильев"><img src="../a/team-sofya.webp" alt="Софья Бурцева"></div>
+      <div class="cap"><div><b>Натали</b>эксперт по нейросетям</div><div><b>Алексей</b>ведёт вайб-кодинг</div><div><b>Софья</b>финансовый директор</div></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="rv">Что внутри коробки</h2>
+    <div class="grid">
+      <div class="card h rv"><img src="../a/obj-rocket.webp" alt=""><h3>Новое каждую неделю</h3><p>2–3 материала: уроки, файлы, промты и скиллы.</p></div>
+      <div class="card rv"><img src="../a/obj-books.webp" alt=""><h3>Библиотека уроков</h3><p>Открывается сразу, есть что посмотреть в первый же вечер.</p></div>
+      <div class="card rv"><img src="../a/obj-calendar.webp" alt=""><h3>Встреча с Алексеем</h3><p>Раз в месяц, вживую. Приносите свою задачу, и он разберёт её вместе с вами.</p></div>
+      <div class="card rv"><img src="../a/obj-globe.webp" alt=""><h3>Любая нейросеть из России</h3><p>Инструмент для доступа и инструкции, как зарегистрироваться и оплатить подписку.</p></div>
+      <div class="card rv"><img src="../a/obj-shield.webp" alt=""><h3>Обезличиватель</h3><p>Прячет имена и реквизиты в файле, перед тем как отдать его нейросети.</p></div>
+      <div class="card h rv"><img src="../a/obj-chat.webp" alt=""><h3>Чат и приложение</h3><p>Всё в Telegram: уроки, поиск, ИИ-агент клуба и общение с участниками.</p></div>
+    </div>
+  </div></section>
+
+  <section class="dark"><div class="wrap">
+    <h2 class="rv">С чего хотите начать?</h2>
+    <p class="lead rv">Выберите, что ближе, и мы подскажем первый шаг.</p>
+    <div class="pick rv">
+      <div class="opts" id="opts"></div>
+      <div class="ans" aria-live="polite"><span class="mono" id="ak"></span><h3 id="at"></h3><p id="ap"></p></div>
+    </div>
+  </div></section>
+
+  <section class="start" id="start"><div class="wrap">
+    <h2 class="rv">Как забрать подарок</h2>
+    <p class="lead rv">Павел уже всё оплатил, осталось открыть вам доступ.</p>
+    <ol class="steps">
+      <li class="rv"><b>1</b><h3>Напишите нам</h3><p>По кнопке ниже откроется Telegram с готовым сообщением. Допишите в него свою почту.</p></li>
+      <li class="rv"><b>2</b><h3>Мы откроем доступ</h3><p>Подключим вас к клубу на 3 месяца и пришлём ссылку на вход.</p></li>
+      <li class="rv"><b>3</b><h3>Заходите</h3><p>Пароль придумывать не нужно, на почту придёт код для входа.</p></li>
+    </ol>
+    <a class="btn" id="tg" href="https://t.me/sofaburtceva2?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%AD%D1%82%D0%BE%20%D0%9F%D1%91%D1%82%D1%80%2C%20%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D0%BB%20%D0%BC%D0%BD%D0%B5%203%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B0%20%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%C2%AB%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%C2%BB.%20%D0%9C%D0%BE%D1%8F%20%D0%BF%D0%BE%D1%87%D1%82%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a>
+    <p class="note">Аккаунт школы: @sofaburtceva2</p>
+  </div></section>
+  <footer><div class="wrap">Клуб школы «Мастер CFO». Подробнее на сайте <a href="https://neiromaster.fin-academy.pro/" target="_blank" rel="noopener">neiromaster.fin-academy.pro</a></div></footer>
+</main>
+
+<script>
+const OPTS=[
+ ['Быстрее собирать отчёты','Урок','Вайбкодим дашборд','Повторяете шаги на примере, потом подставляете свои данные и проверяете итоги.'],
+ ['Завести помощника в Telegram','Урок','ИИ-сотрудник в Telegram','Собираете бота, который отвечает на частые вопросы. Начать лучше с одного процесса.'],
+ ['Давать нейросети рабочие документы','Инструмент','Обезличиватель','Ставите его на компьютер. Он меняет имена и реквизиты на метки, а в готовом ответе возвращает всё на место.'],
+ ['Я только начинаю','Маршрут','Первая неделя в клубе','Идёте по шагам. Первый шаг: урок, как поставить Codex и Claude Code.']];
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TG=$('#tg').href.split('?')[0],MSG=decodeURIComponent($('#tg').href.split('text=')[1]);
+function pick(i,user){const o=OPTS[i];[...$('#opts').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('#ak').textContent=o[1];$('#at').textContent=o[2];$('#ap').textContent=o[3];
+ if(user)$('#tg').href=TG+'?text='+encodeURIComponent(MSG.replace('Моя почта:','Начать хочу с этого: '+o[0].toLowerCase().replace('telegram','Telegram').replace('я только начинаю','я пока новичок')+'. Моя почта:'))}
+OPTS.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=()=>pick(i,true);$('#opts').append(b)});pick(0);
+
+function size(c){const d=Math.min(2,devicePixelRatio||1);c.width=c.clientWidth*d;c.height=c.clientHeight*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+let opened=false;
+if(!RM){const c=$('#snow');let x=size(c);addEventListener('resize',()=>{if(!opened)x=size(c)});
+ const f=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:1.5+Math.random()*3.5,v:.0004+Math.random()*.0011,p:Math.random()*6}));
+ (function t(){if(opened)return;const w=c.clientWidth,h=c.clientHeight;x.clearRect(0,0,w,h);
+  f.forEach(s=>{s.y+=s.v;s.p+=.012;if(s.y>1.02)s.y=-.02;x.globalAlpha=.55;x.fillStyle=s.r>3?'#F2CB4C':'#E9D9A0';x.beginPath();x.arc(s.x*w+Math.sin(s.p)*14,s.y*h,s.r,0,7);x.fill()});requestAnimationFrame(t)})()}
+function confetti(){const c=document.createElement('canvas');c.id='conf';document.body.append(c);const x=size(c),w=c.clientWidth,h=c.clientHeight,C=['#F2CB4C','#FFE9A8','#0D0D0D','#fff','#d9a800'];
+ const p=Array.from({length:130},()=>({x:w/2,y:h*.45,a:(Math.random()-.5)*w/55,b:-6-Math.random()*13,s:5+Math.random()*7,r:Math.random()*6,c:C[Math.random()*5|0]}));let n=0;
+ (function t(){x.clearRect(0,0,w,h);p.forEach(q=>{q.x+=q.a;q.y+=q.b;q.b+=.32;q.a*=.985;q.r+=.12;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});++n<190?requestAnimationFrame(t):c.remove()})()}
+function show(){document.body.classList.add('open');opened=true;scrollTo(0,0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}
+let busy=false;
+function go(){if(busy)return;busy=true;if(RM)return show();document.body.classList.add('opening');setTimeout(()=>{show();confetti()},1000)}
+$('#open').onclick=$('#box').onclick=go;
+</script>
+</body></html>
